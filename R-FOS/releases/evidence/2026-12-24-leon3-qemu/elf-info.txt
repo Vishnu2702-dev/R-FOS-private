@@ -1,0 +1,260 @@
+ELF SHA-256: 777de56a5d06ae676715fcec0cfc1627fbfdee5165a1d1a6420c6fe73eae2df3
+BIN SHA-256: e5c6d2f70a4ccec0ffbc8f653c8f652126792b33e353efbcadd2b43c8e1aae9b
+
+===== readelf -h =====
+ELF Header:
+  Magic:   7f 45 4c 46 01 02 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, big endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Sparc
+  Version:                           0x1
+  Entry point address:               0x40000000
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          253216 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         1
+  Size of section headers:           40 (bytes)
+  Number of section headers:         18
+  Section header string table index: 17
+
+===== readelf -l =====
+
+Elf file type is EXEC (Executable file)
+Entry point 0x40000000
+There is 1 program header, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x010000 0x40000000 0x40000000 0x0b000 0x579b0 RWE 0x10000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .text .data .trap_table .bss 
+
+===== readelf -S =====
+There are 18 section headers, starting at offset 0x3dd20:
+
+Section Headers:
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        40000000 010000 009d49 00  AX  0   0  8
+  [ 2] .data             PROGBITS        40009d50 019d50 00000c 00  WA  0   0  8
+  [ 3] .trap_table       PROGBITS        4000a000 01a000 001000 00  AX  0   0 4096
+  [ 4] .bss              NOBITS          4000b000 01b000 04c9b0 00  WA  0   0 16
+  [ 5] .gnu.attributes   GNU_ATTRIBUTES  00000000 01b000 000010 00      0   0  1
+  [ 6] .debug_frame      PROGBITS        00000000 01b010 000fa4 00      0   0  4
+  [ 7] .debug_info       PROGBITS        00000000 01bfb4 00c872 00      0   0  1
+  [ 8] .debug_abbrev     PROGBITS        00000000 028826 00220b 00      0   0  1
+  [ 9] .debug_loclists   PROGBITS        00000000 02aa31 003bb2 00      0   0  1
+  [10] .debug_aranges    PROGBITS        00000000 02e5e3 0001a0 00      0   0  1
+  [11] .debug_rnglists   PROGBITS        00000000 02e783 001695 00      0   0  1
+  [12] .debug_line       PROGBITS        00000000 02fe18 00b912 00      0   0  1
+  [13] .debug_str        PROGBITS        00000000 03b72a 000e63 01  MS  0   0  1
+  [14] .debug_line_str   PROGBITS        00000000 03c58d 0001c7 01  MS  0   0  1
+  [15] .symtab           SYMTAB          00000000 03c754 000c60 10     16  96  4
+  [16] .strtab           STRTAB          00000000 03d3b4 0008a6 00      0   0  1
+  [17] .shstrtab         STRTAB          00000000 03dc5a 0000c5 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+===== size -A =====
+R-FOS/build/leon3/rfos-leon3.elf  :
+section             size         addr
+.text              40265   1073741824
+.data                 12   1073782096
+.trap_table         4096   1073782784
+.bss              313776   1073786880
+.gnu.attributes       16            0
+.debug_frame        4004            0
+.debug_info        51314            0
+.debug_abbrev       8715            0
+.debug_loclists    15282            0
+.debug_aranges       416            0
+.debug_rnglists     5781            0
+.debug_line        47378            0
+.debug_str          3683            0
+.debug_line_str      455            0
+Total             495193
+
+
+
+===== key symbols (nm -n) =====
+40000000 T _start
+40000080 t start
+400000e4 T next_id
+4000011c T lookup
+40000194 T rf_init
+40000230 T rf_shutdown
+400002cc T rf_self
+400002f0 T rf_metrics
+40000350 T rf_get
+4000040c T park
+40000424 T rf_create
+400005c8 T rf_delete
+400006e0 T rf_suspend
+40000794 T reschedule
+4000081c T rf_resume
+400008dc T rf_priority
+400009a0 T rf_yield
+400009f0 T rf_sleep
+40000a78 T rf_run
+40000cf4 T timers_reset
+40000d54 T timers_detach
+40000e00 T rf_timer
+40000f90 T rf_cancel
+40001084 T rf_overruns
+40001168 T timers_due
+40001320 t advance.part.0
+40001460 T rf_advance
+400014a8 T rf_tick
+40001584 T trip
+40001664 T rf_fault
+400016e0 T rf_inject
+4000178c T rf_monitor
+40001880 T rf_beat
+400018d8 T monitor_check
+400019dc T signal_bits
+40001a40 T rf_notify
+40001b18 T rf_wait
+40001c70 T recompute
+40001d28 t best_waiter
+40001df8 t wait_on
+40001e9c t find
+40001f88 t allocate
+400020d4 T sync_reset
+4000211c T rf_sem
+4000213c T rf_mutex
+40002158 T rf_destroy
+40002274 T rf_take
+40002318 T rf_give
+400023bc T rf_lock
+40002480 T rf_unlock
+40002538 T rf_queue_init
+4000258c T rf_send
+400026a8 T rf_receive
+40002810 T pool_reset
+40002874 T rf_pool_stats
+4000289c T rf_alloc
+40002a68 T rf_validate
+40002b9c T rf_release
+40002c68 T rf_damage_guard
+40002ce8 T rf_damage_head
+40002d64 T irq_reset
+40002dac T rf_irq_bind
+40002ed4 T rf_irq_raise
+40002f5c T rf_irq_service
+400030c4 T rf_read
+40003130 T rf_write
+4000319c t divide
+4000323c T memset
+40003268 T memcpy
+40003298 T memmove
+40003300 T __udivmoddi4
+4000330c T __udivdi3
+4000331c T __umoddi3
+4000334c T rf_console_putc
+40003360 T rf_console_puts
+400033a4 T rf_console_u32
+40003458 T rf_console_hex32_plain
+40003494 T rf_console_hex32
+400034fc T port_begin
+40003550 T port_end
+400035a0 T port_create
+40003710 T port_delete
+40003764 T port_enter
+4000381c T port_leave
+400038a8 T rf_leon3_halt
+400038b0 T rf_leon3_task_returned
+400038d4 T rf_leon3_trap_dispatch
+40003a28 T rf_leon3_timer_start
+40003a64 T rf_leon3_boot_main
+40003ae8 t fairness_noop
+40003af0 t fail_status.constprop.0
+40003b7c t inheritance_abandon
+40003bcc t fairness_waiter
+40003c48 t fairness_giver
+40003cec t stress_worker
+40003d54 t dispatch_peer
+40003ddc t fdir_silent
+40003e24 t dispatch_high
+40003eb0 t phys_sleeper
+40003f18 t fail.constprop.0
+40003f88 t phase_stress
+4000447c t fdir_pulse
+40004520 t inheritance_low
+400046cc t inheritance_high
+40004790 t inheritance_expire
+400047dc t sync_wait_task
+400048f4 t hal_listener
+40004968 t timer_waiter
+40004a38 t signal_consume
+40004b78 t signal_publish
+40004c30 t dispatch_low
+40004d08 t inheritance_medium
+40004d50 T rf_leon3_selftest
+400075a4 T rf_leon3_irq_enable
+400075c4 T rf_trap_common
+400076c4 T rf_leon3_switch
+40007734 T rf_leon3_test_syscall_trap
+40007748 T rf_leon3_test_pending_irq_icc
+40009d38 t hex.0
+40009d50 D __data_start
+40009d50 d current_task
+40009d54 d tag_b.0
+40009d58 d tag_a.1
+40009d5c D __data_end
+4000a000 T __rf_trap_table
+4000b000 B __bss_start
+4000b000 T __rf_trap_table_end
+4000b000 b sequence
+4000b008 B k
+4000c0f8 b timers
+4000c3f8 b objects
+4000c578 b stats
+4000c590 b blocks
+4000eb90 b lines
+4000ed10 b created
+4000ed30 b active
+4000ed38 b task_stacks
+4004ed38 b task_ctx
+4004f738 b scheduler_ctx
+4004f788 B rf_unexpected_trap_count
+4004f78c B rf_swi_count
+4004f790 B rf_timer_irq_count
+4004f798 b stress_counts
+4004f818 b hal_listener_id
+4004f820 b hal_store
+40050820 b ipc_queue
+400518ac b timer_calls
+400518b0 b fairness_count
+400518b4 b fairness_acquired
+400518c8 b fairness_sem
+400518d0 b inheritance_stage
+400518d8 b inheritance_low_id
+400518e0 b inheritance_lock
+400518e8 b sync_state
+400518f0 b sync_b
+400518f8 b sync_a
+40051900 b signal_state
+40051908 b signal_receiver
+40051910 b dispatch_count
+40051914 b dispatch_order
+40051944 b phys_stage
+40051948 b physical_tick_accounted
+40051950 b __rf_scheduler_stack_bottom
+40055950 b __rf_irq_stack_bottom
+40055950 B __rf_scheduler_stack_top
+40057950 B __rf_irq_stack_top
+40057950 B rf_trap_frame
+400579b0 B __bss_end
+400579b0 B __image_end
+

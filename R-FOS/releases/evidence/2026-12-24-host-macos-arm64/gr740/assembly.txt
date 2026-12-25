@@ -1,0 +1,16 @@
+Draft SPARC assembly syntax check 2026-12-24T17:58:10Z
+Assembler: GNU assembler (GNU Binutils) 2.43
+Linker available but not used for image: GNU ld (GNU Binutils) 2.43
+Scope: assemble relocatable objects only; no C compiler, link, load, boot, simulator or hardware execution.
+--- commands
+as-new -o build/gr740/startup.o ports/gr740/startup.S
+as-new -o build/gr740/trap_table.o ports/gr740/trap_table.S
+--- file
+build/gr740/startup.o:    ELF 32-bit MSB relocatable, SPARC, version 1 (SYSV), not stripped
+build/gr740/trap_table.o: ELF 32-bit MSB relocatable, SPARC, version 1 (SYSV), not stripped
+--- sha256
+3a3eb6db1888e64996e0ce6b4d4dfab3d0ff0f8dcc7c178838c0ce46fc515737  build/gr740/startup.o
+ed4d8e54191f8c498a7c6fc8015de2992f83a83fed95a403f521ce374d6a9ff6  build/gr740/trap_table.o
+--- size
+build/gr740/startup.o 808
+build/gr740/trap_table.o 11844

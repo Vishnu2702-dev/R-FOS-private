@@ -1,0 +1,3 @@
+Command: work/audit-build/R-FOS-chatgpt/build-posix/pool_probe
+baseline pool: overrun past requested length, release status=0 (RF_OK=0)
+exit_code=0

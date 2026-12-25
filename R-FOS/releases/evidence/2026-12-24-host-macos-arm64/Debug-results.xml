@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="16"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="3"
+	timestamp="2026-12-24T23:40:15"
+	>
+	<testcase name="faults" classname="faults" time="0.29625" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/fault_injection/faults.c
+</system-out>
+	</testcase>
+	<testcase name="boundaries" classname="boundaries" time="0.287595" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/integration/boundaries.c
+</system-out>
+	</testcase>
+	<testcase name="dispatch" classname="dispatch" time="0.320723" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/integration/dispatch.c
+</system-out>
+	</testcase>
+	<testcase name="fairness" classname="fairness" time="0.365555" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/integration/fairness.c
+</system-out>
+	</testcase>
+	<testcase name="inheritance" classname="inheritance" time="0.311081" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/integration/inheritance.c
+</system-out>
+	</testcase>
+	<testcase name="interrupts" classname="interrupts" time="0.389037" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/integration/interrupts.c
+</system-out>
+	</testcase>
+	<testcase name="stress" classname="stress" time="1.17937" status="run">
+		<properties/>
+		<system-out>32 tasks x 4096 turns, 16 active timers, 32768 FIFO transfers, 64 blocks, 128 reset cycles
+PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/stress/stress.c
+</system-out>
+	</testcase>
+	<testcase name="channels" classname="channels" time="0.294701" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/unit/channels.c
+</system-out>
+	</testcase>
+	<testcase name="lifecycle" classname="lifecycle" time="0.300958" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/unit/lifecycle.c
+</system-out>
+	</testcase>
+	<testcase name="pool" classname="pool" time="0.286297" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/unit/pool.c
+</system-out>
+	</testcase>
+	<testcase name="signals" classname="signals" time="0.306346" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/unit/signals.c
+</system-out>
+	</testcase>
+	<testcase name="storage" classname="storage" time="0.31066" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/unit/storage.c
+</system-out>
+	</testcase>
+	<testcase name="synchronization" classname="synchronization" time="0.293048" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/unit/synchronization.c
+</system-out>
+	</testcase>
+	<testcase name="timers" classname="timers" time="0.349006" status="run">
+		<properties/>
+		<system-out>PASS /Users/vishnuchaithanyaav/Documents/REVE/R-FOS/tests/unit/timers.c
+</system-out>
+	</testcase>
+	<testcase name="campaign" classname="campaign" time="0.52137" status="run">
+		<properties/>
+		<system-out>R-FOS | POSIX HOST SIMULATION | synthetic queue full
+4096 completions, 4096 logical ticks, CLOCK_MONOTONIC nanoseconds
+IRQ service to waiting task  p50 7000  p99 18000  observed_max 91000 ns
+Housekeeping body  p50 0  p99 1000  observed_max 5000 ns
+IRQ service through return  p50 16000  p99 33000  observed_max 98000 ns
+Zero indicates unresolved duration. No hardware latency or WCET bound.
+</system-out>
+	</testcase>
+	<testcase name="loss" classname="loss" time="0.00771354" status="run">
+		<properties/>
+		<system-out>R-FOS | POSIX HOST SIMULATION | synthetic queue full
+Withheld IRQ after 8 completions. Heartbeat expired at tick 10. Dispatch inhibited.
+</system-out>
+	</testcase>
+</testsuite>

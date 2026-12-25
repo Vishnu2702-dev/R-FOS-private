@@ -1,0 +1,45 @@
+# Known Issues and Limitations — R-FOS 0.2.0-host + dev-leon3-qemu
+
+Document 20 · All items are limitations/open scope unless marked fixed in the host model or QEMU development self-test scope. The normative status is `requirements/Trace.csv` (20 HOST / 38 OPEN) and `registers/defects.csv`; `requirements/Trace-QEMU.csv` is supplementary emulator-development trace only.
+
+## 1. Fixed or partially fixed in the host increment
+
+| ID | Item | Status and remaining limit |
+|---|---|---|
+| RF-002 | Equal-effective-priority waiters were selected by task-slot order instead of arrival order | **FIXED_VERIFIED (host)**: wait sequence breaks priority ties; baseline fairness failure reproduced; `fairness` passes Debug/Release/Sanitized. Higher-priority waiters still served first by design. |
+| RF-003 | Pool guard only checked trailing canary; writes past requested length escaped | **FIXED_VERIFIED (host, software guards only)**: leading/trailing canaries, stored length, poisoned tail, quarantine, head/overrun/exhaustion tests pass. Does not prevent writes, cover interior requested bytes, concurrent access, stale pointers, ECC/DMA or memory protection. |
+| RF-004 | Periodic overrun counter could wrap | **IMPLEMENTED / INSPECTION-VERIFIED**: missed count saturates at `UINT64_MAX`; dedicated near-limit boundary test remains an OPEN test gap (not reachable via ordinary public clock advance). |
+| RF-001 | Host/CMake platform lock-in; no target port | **PARTIALLY FIXED**: POSIX host port + AppleClang/Unix CMake + POSIX campaign verified; separate QEMU LEON3 cooperative development boot exists in emulator scope only; Windows port NOT EXECUTED; GR740/LEON4 target still absent/OPEN. |
+| RF-008 | Verification tooling/evidence Windows-specific | **PARTIALLY FIXED**: portable verify.py/evidence verified for POSIX host; separate QEMU dev runner/capture verified for `leon3_generic` only; Windows/Zig/GR740 target checks NOT EXECUTED. |
+| RF-009 | Upstream audit A04 storage-wrap claim not reproducible in supplied REVE-OS | **TRACKED/SUPERSEDED**: independent audits re-derived findings from archive digests; upstream text unchanged. |
+| RF-010 | QEMU boot self-test helper did not resynchronize accounted emulated-tick count after a wait spanning multiple timer periods | **FIXED_VERIFIED (QEMU dev self-test helper only)**: `physical_tick_accounted = rf_timer_irq_count` after observing an interrupt; canonical + 10 repeat QEMU runs pass; no kernel change or target credit. |
+
+## 2. Open architectural and verification issues
+
+| Issue ID | Area | Limitation / impact | Required closure |
+|---|---|---|---|
+| KI-01 | Execution/pre-emption | Host simulation switches only at kernel park points; the separate QEMU LEON3 development port is also cooperative (switches at kernel park/yield/sleep) with flat registers, no register-window/FPU handling and no pre-emption; its trap table and emulated GPTimer0 counting are not a target port. CPU-bound task cannot be pre-empted; target timing/WCET unavailable. Fixed priority can starve lower levels. | K10–K13, J02–J03; approved board/toolchain/BSP/HIL |
+| KI-02 | Memory safety | Pool guards are diagnostics only; no MPU/MMU partitions, executable permissions, DMA containment, ECC, scrub, stack guard/high-water or task stack measurement. Host uses 1 MiB OS thread stacks per task; QEMU dev port uses unguarded static 8 KiB task stacks (16 KiB scheduler, 8 KiB IRQ/trap stack) — neither is target allocation or measured evidence. | M03–M04, K11, RF-003 residual, HIL injection |
+| KI-03 | Synchronisation/IPC | One non-recursive mutex held per task; holder cannot sleep/block; no nested locks, transitive PI, ceiling protocol/deadlock handling, shared event groups, blocking queue receive/cancel, zero-copy IPC, interprocessor transport, concurrent ISR safety. | RF-005; I05–I06; mission concurrency design |
+| KI-04 | Time/health/persistence | No target fine counter/tick calibration/drift; no autonomous hardware tick; no physical watchdog; fault log and reset cause are volatile and lost at reset; no persistent command journal, link-timeout policy or certified recovery. Active monitors removed with task/return. | K12–K13, F02–F03, B03, H04; HIL power-cut/watchdog |
+| KI-05 | HAL/drivers/BSP | Host uses only volatile 4096-byte RAM store and software IRQ model; QEMU dev port adds polled UART, emulated GPTimer0/IRQMP and cooperative trap/context for `leon3_generic` only, still using simulated storage/logical-IRQ HAL for kernel self-test phases. No physical storage, UART/SPI/I2C/CAN/GPIO/ADC/PWM/RTC/SpaceWire/Ethernet, hardware timer/watchdog or GR740 board ABI. Draft GR740 `.S` files syntax-assembled only; not linked/booted. | H02–H04, J02–J03, K10–K12; approved hardware docs |
+| KI-06 | Mission functions | Supervisor mode machine, ADCS, EPS, thermal, communications and payload controls are README/design only; thresholds/ICDs unknown; all F04–F11 OPEN. | Mission ICDs, hazard analysis, implementation + HIL |
+| KI-07 | PDHU/payload | No FPGA/DMA acquisition, descriptor/credit protocol, compression, integrity, persistent storage, product priority/downlink scheduling or PDHU code; P01–P04 and F11 OPEN. | Payload/PDHU ICD and dedicated verification |
+| KI-08 | Boot/security | No bootloader, image authentication, recovery retries, signed update, anti-rollback, command authentication/anti-replay, key service/provisioning/rotation, canonical telemetry/command code; all B01–B03, S01–S02, F10 OPEN. No cryptographic or compliance claim. | Security architecture inputs, hardware root, controlled crypto + negative/HIL tests |
+| KI-09 | Redundancy/fencing | No peer protocol, external arbiter, epoch persistence, checkpointing/freshness, shared-bus/DMA fencing, inhibit readback or switchover tests; R01–R02 OPEN. | Approved redundant hardware/arbiter design + HIL split-brain campaign |
+| KI-10 | Verification coverage | Host and QEMU dev tests are bounded, first-party and scenario-limited; no structural coverage (statement/branch/MC/DC), no randomized/differential oracle, no long-duration soak, no calibrated timing, no HIL, no independent witness. Campaign host timestamps are noisy observations only. Raw QEMU transcripts differ in uncalibrated GPTimer counts; only normalized functional output is reproducible. Windows/Zig checks not executed. | Verification Plan §5–6; V01, V03–V05 |
+| KI-11 | Requirements/assurance | Mission deadlines, WCET policy, budgets, safe limits, fitted devices, security policy and standards tailoring unavailable; no applicable standard compliance or qualification; 38 OPEN rows. Trace counts are not readiness percentages. | Systems/assurance inputs and independent review |
+| KI-12 | Documentation/claims governance | Documentation must stay synchronized with source/evidence; any doc edit after controlled verification is outside the hashed host inputs (docs not part of `normalized_sha256`) and must be reviewed for factual consistency; source/test/trace changes require evidence rerun. | Change control, review at each increment |
+| KI-13 | Upstream intake | No predecessor reuse rights/licence clearance confirmed; no REVE-OS source migrated. Upstream R-FOS licensing/deployment rights not established beyond supplied archive. Locally built GCC 14.2.0/binutils 2.43 and Homebrew QEMU 11.2.0 are development tools only; licence/approval for target toolchain not established. | Configuration/license disposition before distribution |
+| KI-14 | QEMU LEON3/QEMU development boot scope | `ports/leon3`/`releases/boot/leon3-qemu` demonstrates a bootable SPARC V8 development self-test in QEMU `leon3_generic` only: cooperative flat-register switching, QEMU-specific memory/device addresses, uncalibrated ~1 ms nominal GPTimer period, polled UART, no bootloader/security/persistence/watchdog and no GR740 hardware. It does not close any normative OPEN requirement and must not be used for target, timing, security or flight claims. | Keep `QEMU-DEV` trace separate; approved GR740 target port/BSP/toolchain/board/HIL required for K10–K13, J02–J03, H04, B01 and flight gates |
+
+## 3. Issues deliberately not inherited from upstream docs
+
+- **KI-02 upstream (pool tail guard only)** is superseded by 0.2.0 fix/test; residual limits remain above.
+- **KI-03 upstream (equal-urgency slot-order starvation)** is fixed by arrival-order tie-breaker and `fairness` regression; priority starvation remains a scheduling property (KI-01).
+- Older upstream Windows evidence, Zig cross-check claims and unbuilt Cortex-M7/GR740 claims are not repeated as current evidence.
+- The upstream REVE-OS R-FOS audit claim of a storage-wrap bug in REVE-OS (A04) was not reproducible; it is not repeated here.
+
+## 4. Review note
+
+These limitations are not hidden defects in the claims; they are the boundary of what the programme has actually built and verified. Any use of R-FOS 0.2.0-host outside host simulation, or of the LEON3/QEMU development boot image outside QEMU `leon3_generic` development testing, requires the Flight Readiness gates to be closed and independently verified.

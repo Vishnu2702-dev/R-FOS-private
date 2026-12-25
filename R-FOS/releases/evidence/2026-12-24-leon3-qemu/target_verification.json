@@ -1,0 +1,671 @@
+{
+  "schema": "rfos-leon3-qemu-evidence-1",
+  "scope": "QEMU leon3_generic (LEON3/SPARC V8 emulator) development boot only. Not GR740/LEON4 hardware, not pre-emptive, not calibrated timing, not boot-trust/security, not flight qualification.",
+  "start_utc": "2026-12-24T18:54:18.803946Z",
+  "end_utc": "2026-12-24T18:54:21.284873Z",
+  "host": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.9.6"
+  },
+  "tools": {
+    "qemu": "QEMU emulator version 11.2.0",
+    "qemu_path": "/opt/homebrew/bin/qemu-system-sparc",
+    "sparc_gcc": "sparc-elf-gcc (GCC) 14.2.0",
+    "sparc_ld": "GNU ld (GNU Binutils) 2.43",
+    "sparc_bin_dir": "/Users/vishnuchaithanyaav/Documents/REVE/work/toolchain/sparc-elf/bin"
+  },
+  "build": {
+    "script": "ports/leon3/build.sh",
+    "cflags": [
+      "-std=c11",
+      "-mcpu=v8",
+      "-mflat",
+      "-msoft-float",
+      "-O2",
+      "-g",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-fno-asynchronous-unwind-tables",
+      "-fno-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-Wconversion",
+      "-Wshadow",
+      "-Wstrict-prototypes",
+      "-fdebug-prefix-map=<ROOT>=.",
+      "-DRF_INJECTION",
+      "-Iinclude",
+      "-Ikernel",
+      "-Iports/leon3",
+      "-Iports/leon3/include"
+    ],
+    "asflags": [
+      "-mcpu=v8",
+      "-mflat",
+      "-msoft-float",
+      "-Iports/leon3/include"
+    ],
+    "ldflags": [
+      "-mcpu=v8",
+      "-mflat",
+      "-msoft-float",
+      "-nostdlib",
+      "-T",
+      "ports/leon3/leon3.ld",
+      "-Wl,--build-id=none"
+    ],
+    "elf_sha256": "777de56a5d06ae676715fcec0cfc1627fbfdee5165a1d1a6420c6fe73eae2df3",
+    "bin_sha256": "e5c6d2f70a4ccec0ffbc8f653c8f652126792b33e353efbcadd2b43c8e1aae9b",
+    "elf_bytes": 253936,
+    "bin_bytes": 45056,
+    "byte_identical_rebuild": true,
+    "elf_machine": "Sparc",
+    "entry_point": "0x40000000",
+    "sections": {
+      ".text": {
+        "type": "PROGBITS",
+        "address": "0x40000000",
+        "file_offset": "0x010000",
+        "size": "0x009d49",
+        "flags": "AX"
+      },
+      ".data": {
+        "type": "PROGBITS",
+        "address": "0x40009d50",
+        "file_offset": "0x019d50",
+        "size": "0x00000c",
+        "flags": "WA"
+      },
+      ".trap_table": {
+        "type": "PROGBITS",
+        "address": "0x4000a000",
+        "file_offset": "0x01a000",
+        "size": "0x001000",
+        "flags": "AX"
+      },
+      ".bss": {
+        "type": "NOBITS",
+        "address": "0x4000b000",
+        "file_offset": "0x01b000",
+        "size": "0x04c9b0",
+        "flags": "WA"
+      },
+      ".gnu.attributes": {
+        "type": "GNU_ATTRIBUTES",
+        "address": "0x00000000",
+        "file_offset": "0x01b000",
+        "size": "0x000010",
+        "flags": "0"
+      },
+      ".debug_frame": {
+        "type": "PROGBITS",
+        "address": "0x00000000",
+        "file_offset": "0x01b010",
+        "size": "0x000fa4",
+        "flags": "0"
+      },
+      ".debug_info": {
+        "type": "PROGBITS",
+        "address": "0x00000000",
+        "file_offset": "0x01bfb4",
+        "size": "0x00c872",
+        "flags": "0"
+      },
+      ".debug_abbrev": {
+        "type": "PROGBITS",
+        "address": "0x00000000",
+        "file_offset": "0x028826",
+        "size": "0x00220b",
+        "flags": "0"
+      },
+      ".debug_loclists": {
+        "type": "PROGBITS",
+        "address": "0x00000000",
+        "file_offset": "0x02aa31",
+        "size": "0x003bb2",
+        "flags": "0"
+      },
+      ".debug_aranges": {
+        "type": "PROGBITS",
+        "address": "0x00000000",
+        "file_offset": "0x02e5e3",
+        "size": "0x0001a0",
+        "flags": "0"
+      },
+      ".debug_rnglists": {
+        "type": "PROGBITS",
+        "address": "0x00000000",
+        "file_offset": "0x02e783",
+        "size": "0x001695",
+        "flags": "0"
+      },
+      ".debug_line": {
+        "type": "PROGBITS",
+        "address": "0x00000000",
+        "file_offset": "0x02fe18",
+        "size": "0x00b912",
+        "flags": "0"
+      },
+      ".debug_str": {
+        "type": "PROGBITS",
+        "address": "0x00000000",
+        "file_offset": "0x03b72a",
+        "size": "0x000e63",
+        "flags": "MS"
+      },
+      ".debug_line_str": {
+        "type": "PROGBITS",
+        "address": "0x00000000",
+        "file_offset": "0x03c58d",
+        "size": "0x0001c7",
+        "flags": "MS"
+      },
+      ".symtab": {
+        "type": "SYMTAB",
+        "address": "0x00000000",
+        "file_offset": "0x03c754",
+        "size": "0x000c60",
+        "flags": "16"
+      },
+      ".strtab": {
+        "type": "STRTAB",
+        "address": "0x00000000",
+        "file_offset": "0x03d3b4",
+        "size": "0x0008a6",
+        "flags": "0"
+      },
+      ".shstrtab": {
+        "type": "STRTAB",
+        "address": "0x00000000",
+        "file_offset": "0x03dc5a",
+        "size": "0x0000c5",
+        "flags": "0"
+      }
+    },
+    "key_symbols": {
+      "_start": {
+        "address": "0x40000000",
+        "type": "T"
+      },
+      "rf_leon3_trap_dispatch": {
+        "address": "0x400038d4",
+        "type": "T"
+      },
+      "rf_leon3_boot_main": {
+        "address": "0x40003a64",
+        "type": "T"
+      },
+      "rf_leon3_selftest": {
+        "address": "0x40004d50",
+        "type": "T"
+      },
+      "rf_trap_common": {
+        "address": "0x400075c4",
+        "type": "T"
+      },
+      "rf_leon3_switch": {
+        "address": "0x400076c4",
+        "type": "T"
+      },
+      "__rf_trap_table": {
+        "address": "0x4000a000",
+        "type": "T"
+      },
+      "__bss_start": {
+        "address": "0x4000b000",
+        "type": "B"
+      },
+      "rf_timer_irq_count": {
+        "address": "0x4004f790",
+        "type": "B"
+      },
+      "__rf_scheduler_stack_bottom": {
+        "address": "0x40051950",
+        "type": "b"
+      },
+      "__rf_irq_stack_bottom": {
+        "address": "0x40055950",
+        "type": "b"
+      },
+      "__rf_scheduler_stack_top": {
+        "address": "0x40055950",
+        "type": "B"
+      },
+      "__rf_irq_stack_top": {
+        "address": "0x40057950",
+        "type": "B"
+      },
+      "rf_trap_frame": {
+        "address": "0x40057950",
+        "type": "B"
+      },
+      "__bss_end": {
+        "address": "0x400579b0",
+        "type": "B"
+      }
+    },
+    "map": "releases/evidence/2026-12-24-leon3-qemu/rfos-leon3.map"
+  },
+  "boot": {
+    "machine": "leon3_generic",
+    "command_template": [
+      "/opt/homebrew/bin/qemu-system-sparc",
+      "-M",
+      "leon3_generic",
+      "-nographic",
+      "-monitor",
+      "none",
+      "-serial",
+      "stdio",
+      "-kernel",
+      "build/leon3/rfos-leon3.elf"
+    ],
+    "serial_log": "releases/evidence/2026-12-24-leon3-qemu/boot-serial.txt",
+    "serial_sha256": "9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82",
+    "normalized_serial_sha256": "014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8",
+    "runner_summary": "R-FOS LEON3/QEMU development boot image\nscope: QEMU leon3_generic emulator only; NOT GR740 hardware; NOT flight\nport: cooperative flat-register SPARC V8 context switch (development)\n[1] trap/timer/ICC\n  timer_irqs=4 swi=1 unexpected=0 icc=preserved PASS\n[2] physical timer -> kernel sleep\n  observed_ticks=4 kernel_now=0x00000000_00000004 timer_irqs=4->8 PASS\n[3] dispatch/yield/sleep/round-robin\n  order=1,2,3,4,6,7,6,7,6,7 switches=12 PASS\n[4] notifications/timeouts\n  notification+timeout PASS\n[5] semaphores/timeout\n  semaphore+timeout PASS\n[6] mutex/priority-inheritance/FDIR owner-exit\n  inheritance+owner-exit fault PASS\n[7] waiter ordering RF-002\n  acquisition order=1,2 PASS\n[8] timers/overrun/64-bit boundary\n  missed=1 now=0xffffffff_ffffffff PASS\n[9] FDIR heartbeat/deadline/injection\n  heartbeat+deadline+injection lost=48 PASS\n[10] memory pool guards/quarantine\n  head+tail+overrun quarantine=3 PASS\n[11] queue/storage/logical-IRQ HAL\n  queue+storage PASS\n  logical IRQ priority/service PASS\n[12] pool/queue/32-task stress\n  pool_peak=64 queue_transfers=1024 tasks=32 turns=64 PASS\n\nBOOT SELFTEST PASS (LEON3/QEMU development scope only)\nfinal_timer_irqs=16 swi=1 unexpected=0\n\n[runner] 0.049s 1192 bytes\n[runner] PASS: self-test marker observed (LEON3/QEMU development scope)",
+    "pass_marker": true,
+    "failure_marker": false,
+    "phases": {
+      "phase1_trap_timer_icc": true,
+      "phase2_physical_timer_sleep": true,
+      "phase3_dispatch": true,
+      "phase4_notifications": true,
+      "phase5_semaphores": true,
+      "phase6_inheritance_fdir": true,
+      "phase7_fairness": true,
+      "phase8_timers_boundary": true,
+      "phase9_fdir": true,
+      "phase10_pool": true,
+      "phase11_queue_storage": true,
+      "phase11_logical_irq": true,
+      "phase12_stress": true
+    },
+    "all_phases_pass": true,
+    "phase1_timer_irqs": 4,
+    "phase2_timer_before": 4,
+    "phase2_timer_after": 8,
+    "final_timer_irqs": 16,
+    "swi": 1,
+    "unexpected": 0,
+    "halt_behaviour": "Self-test prints PASS summary then halts in a spin loop; runner terminates QEMU after the summary line."
+  },
+  "repeatability": {
+    "runs": 10,
+    "all_runs_ok": true,
+    "functional_transcripts_identical": true,
+    "normalization": "Mask timer_irqs=N->M, timer_irqs=N, final_timer_irqs=N before comparing functional transcript.",
+    "unique_normalized_transcripts": 1,
+    "unique_raw_transcripts": 2,
+    "canonical_final_timer_irqs": 16,
+    "repeat_runs_final_timer_irqs": [
+      16,
+      16,
+      16,
+      16,
+      17,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "runs_detail": [
+      {
+        "index": 1,
+        "runner_exit": 0,
+        "runner_elapsed_seconds": 0.046,
+        "bytes": 1192,
+        "raw_sha256": "9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82",
+        "normalized_sha256": "014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8",
+        "parsed": {
+          "pass_marker": true,
+          "failure_marker": false,
+          "phases": {
+            "phase1_trap_timer_icc": true,
+            "phase2_physical_timer_sleep": true,
+            "phase3_dispatch": true,
+            "phase4_notifications": true,
+            "phase5_semaphores": true,
+            "phase6_inheritance_fdir": true,
+            "phase7_fairness": true,
+            "phase8_timers_boundary": true,
+            "phase9_fdir": true,
+            "phase10_pool": true,
+            "phase11_queue_storage": true,
+            "phase11_logical_irq": true,
+            "phase12_stress": true
+          },
+          "all_phases_pass": true,
+          "phase1_timer_irqs": 4,
+          "phase2_timer_before": 4,
+          "phase2_timer_after": 8,
+          "final_timer_irqs": 16,
+          "swi": 1,
+          "unexpected": 0
+        }
+      },
+      {
+        "index": 2,
+        "runner_exit": 0,
+        "runner_elapsed_seconds": 0.047,
+        "bytes": 1192,
+        "raw_sha256": "9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82",
+        "normalized_sha256": "014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8",
+        "parsed": {
+          "pass_marker": true,
+          "failure_marker": false,
+          "phases": {
+            "phase1_trap_timer_icc": true,
+            "phase2_physical_timer_sleep": true,
+            "phase3_dispatch": true,
+            "phase4_notifications": true,
+            "phase5_semaphores": true,
+            "phase6_inheritance_fdir": true,
+            "phase7_fairness": true,
+            "phase8_timers_boundary": true,
+            "phase9_fdir": true,
+            "phase10_pool": true,
+            "phase11_queue_storage": true,
+            "phase11_logical_irq": true,
+            "phase12_stress": true
+          },
+          "all_phases_pass": true,
+          "phase1_timer_irqs": 4,
+          "phase2_timer_before": 4,
+          "phase2_timer_after": 8,
+          "final_timer_irqs": 16,
+          "swi": 1,
+          "unexpected": 0
+        }
+      },
+      {
+        "index": 3,
+        "runner_exit": 0,
+        "runner_elapsed_seconds": 0.046,
+        "bytes": 1192,
+        "raw_sha256": "9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82",
+        "normalized_sha256": "014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8",
+        "parsed": {
+          "pass_marker": true,
+          "failure_marker": false,
+          "phases": {
+            "phase1_trap_timer_icc": true,
+            "phase2_physical_timer_sleep": true,
+            "phase3_dispatch": true,
+            "phase4_notifications": true,
+            "phase5_semaphores": true,
+            "phase6_inheritance_fdir": true,
+            "phase7_fairness": true,
+            "phase8_timers_boundary": true,
+            "phase9_fdir": true,
+            "phase10_pool": true,
+            "phase11_queue_storage": true,
+            "phase11_logical_irq": true,
+            "phase12_stress": true
+          },
+          "all_phases_pass": true,
+          "phase1_timer_irqs": 4,
+          "phase2_timer_before": 4,
+          "phase2_timer_after": 8,
+          "final_timer_irqs": 16,
+          "swi": 1,
+          "unexpected": 0
+        }
+      },
+      {
+        "index": 4,
+        "runner_exit": 0,
+        "runner_elapsed_seconds": 0.047,
+        "bytes": 1192,
+        "raw_sha256": "9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82",
+        "normalized_sha256": "014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8",
+        "parsed": {
+          "pass_marker": true,
+          "failure_marker": false,
+          "phases": {
+            "phase1_trap_timer_icc": true,
+            "phase2_physical_timer_sleep": true,
+            "phase3_dispatch": true,
+            "phase4_notifications": true,
+            "phase5_semaphores": true,
+            "phase6_inheritance_fdir": true,
+            "phase7_fairness": true,
+            "phase8_timers_boundary": true,
+            "phase9_fdir": true,
+            "phase10_pool": true,
+            "phase11_queue_storage": true,
+            "phase11_logical_irq": true,
+            "phase12_stress": true
+          },
+          "all_phases_pass": true,
+          "phase1_timer_irqs": 4,
+          "phase2_timer_before": 4,
+          "phase2_timer_after": 8,
+          "final_timer_irqs": 16,
+          "swi": 1,
+          "unexpected": 0
+        }
+      },
+      {
+        "index": 5,
+        "runner_exit": 0,
+        "runner_elapsed_seconds": 0.047,
+        "bytes": 1192,
+        "raw_sha256": "6066d38ae7e6a5d6e85ef78c6db70d8f69ea9cda4f51317806028bf03287f1bb",
+        "normalized_sha256": "014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8",
+        "parsed": {
+          "pass_marker": true,
+          "failure_marker": false,
+          "phases": {
+            "phase1_trap_timer_icc": true,
+            "phase2_physical_timer_sleep": true,
+            "phase3_dispatch": true,
+            "phase4_notifications": true,
+            "phase5_semaphores": true,
+            "phase6_inheritance_fdir": true,
+            "phase7_fairness": true,
+            "phase8_timers_boundary": true,
+            "phase9_fdir": true,
+            "phase10_pool": true,
+            "phase11_queue_storage": true,
+            "phase11_logical_irq": true,
+            "phase12_stress": true
+          },
+          "all_phases_pass": true,
+          "phase1_timer_irqs": 4,
+          "phase2_timer_before": 4,
+          "phase2_timer_after": 8,
+          "final_timer_irqs": 17,
+          "swi": 1,
+          "unexpected": 0
+        }
+      },
+      {
+        "index": 6,
+        "runner_exit": 0,
+        "runner_elapsed_seconds": 0.046,
+        "bytes": 1192,
+        "raw_sha256": "9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82",
+        "normalized_sha256": "014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8",
+        "parsed": {
+          "pass_marker": true,
+          "failure_marker": false,
+          "phases": {
+            "phase1_trap_timer_icc": true,
+            "phase2_physical_timer_sleep": true,
+            "phase3_dispatch": true,
+            "phase4_notifications": true,
+            "phase5_semaphores": true,
+            "phase6_inheritance_fdir": true,
+            "phase7_fairness": true,
+            "phase8_timers_boundary": true,
+            "phase9_fdir": true,
+            "phase10_pool": true,
+            "phase11_queue_storage": true,
+            "phase11_logical_irq": true,
+            "phase12_stress": true
+          },
+          "all_phases_pass": true,
+          "phase1_timer_irqs": 4,
+          "phase2_timer_before": 4,
+          "phase2_timer_after": 8,
+          "final_timer_irqs": 16,
+          "swi": 1,
+          "unexpected": 0
+        }
+      },
+      {
+        "index": 7,
+        "runner_exit": 0,
+        "runner_elapsed_seconds": 0.046,
+        "bytes": 1192,
+        "raw_sha256": "9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82",
+        "normalized_sha256": "014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8",
+        "parsed": {
+          "pass_marker": true,
+          "failure_marker": false,
+          "phases": {
+            "phase1_trap_timer_icc": true,
+            "phase2_physical_timer_sleep": true,
+            "phase3_dispatch": true,
+            "phase4_notifications": true,
+            "phase5_semaphores": true,
+            "phase6_inheritance_fdir": true,
+            "phase7_fairness": true,
+            "phase8_timers_boundary": true,
+            "phase9_fdir": true,
+            "phase10_pool": true,
+            "phase11_queue_storage": true,
+            "phase11_logical_irq": true,
+            "phase12_stress": true
+          },
+          "all_phases_pass": true,
+          "phase1_timer_irqs": 4,
+          "phase2_timer_before": 4,
+          "phase2_timer_after": 8,
+          "final_timer_irqs": 16,
+          "swi": 1,
+          "unexpected": 0
+        }
+      },
+      {
+        "index": 8,
+        "runner_exit": 0,
+        "runner_elapsed_seconds": 0.046,
+        "bytes": 1192,
+        "raw_sha256": "9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82",
+        "normalized_sha256": "014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8",
+        "parsed": {
+          "pass_marker": true,
+          "failure_marker": false,
+          "phases": {
+            "phase1_trap_timer_icc": true,
+            "phase2_physical_timer_sleep": true,
+            "phase3_dispatch": true,
+            "phase4_notifications": true,
+            "phase5_semaphores": true,
+            "phase6_inheritance_fdir": true,
+            "phase7_fairness": true,
+            "phase8_timers_boundary": true,
+            "phase9_fdir": true,
+            "phase10_pool": true,
+            "phase11_queue_storage": true,
+            "phase11_logical_irq": true,
+            "phase12_stress": true
+          },
+          "all_phases_pass": true,
+          "phase1_timer_irqs": 4,
+          "phase2_timer_before": 4,
+          "phase2_timer_after": 8,
+          "final_timer_irqs": 16,
+          "swi": 1,
+          "unexpected": 0
+        }
+      },
+      {
+        "index": 9,
+        "runner_exit": 0,
+        "runner_elapsed_seconds": 0.046,
+        "bytes": 1192,
+        "raw_sha256": "9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82",
+        "normalized_sha256": "014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8",
+        "parsed": {
+          "pass_marker": true,
+          "failure_marker": false,
+          "phases": {
+            "phase1_trap_timer_icc": true,
+            "phase2_physical_timer_sleep": true,
+            "phase3_dispatch": true,
+            "phase4_notifications": true,
+            "phase5_semaphores": true,
+            "phase6_inheritance_fdir": true,
+            "phase7_fairness": true,
+            "phase8_timers_boundary": true,
+            "phase9_fdir": true,
+            "phase10_pool": true,
+            "phase11_queue_storage": true,
+            "phase11_logical_irq": true,
+            "phase12_stress": true
+          },
+          "all_phases_pass": true,
+          "phase1_timer_irqs": 4,
+          "phase2_timer_before": 4,
+          "phase2_timer_after": 8,
+          "final_timer_irqs": 16,
+          "swi": 1,
+          "unexpected": 0
+        }
+      },
+      {
+        "index": 10,
+        "runner_exit": 0,
+        "runner_elapsed_seconds": 0.046,
+        "bytes": 1192,
+        "raw_sha256": "9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82",
+        "normalized_sha256": "014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8",
+        "parsed": {
+          "pass_marker": true,
+          "failure_marker": false,
+          "phases": {
+            "phase1_trap_timer_icc": true,
+            "phase2_physical_timer_sleep": true,
+            "phase3_dispatch": true,
+            "phase4_notifications": true,
+            "phase5_semaphores": true,
+            "phase6_inheritance_fdir": true,
+            "phase7_fairness": true,
+            "phase8_timers_boundary": true,
+            "phase9_fdir": true,
+            "phase10_pool": true,
+            "phase11_queue_storage": true,
+            "phase11_logical_irq": true,
+            "phase12_stress": true
+          },
+          "all_phases_pass": true,
+          "phase1_timer_irqs": 4,
+          "phase2_timer_before": 4,
+          "phase2_timer_after": 8,
+          "final_timer_irqs": 16,
+          "swi": 1,
+          "unexpected": 0
+        }
+      }
+    ],
+    "log": "releases/evidence/2026-12-24-leon3-qemu/qemu-repeatability.txt"
+  },
+  "not_verified": [
+    "Any GR740/LEON4 silicon, board, approved BSP or hardware execution",
+    "Pre-emptive scheduling or asynchronous enforcement (the port is cooperative)",
+    "SPARC register-window spill/fill, FPU ownership, nested interrupts, MMU/MPU, ECC, caches or DMA",
+    "Calibrated tick/fine-counter accuracy, drift, latency, WCET or response-time bounds",
+    "Bootloader trust, authenticated update, secure boot, persistence, watchdog or power-loss recovery",
+    "Mission functions, payload/PDHU, redundancy/fencing, independent review or flight qualification"
+  ],
+  "linked_trace": "requirements/Trace-QEMU.csv (supplementary development trace; does not change 20 HOST / 38 OPEN in requirements/Trace.csv)",
+  "result": "PASS"
+}

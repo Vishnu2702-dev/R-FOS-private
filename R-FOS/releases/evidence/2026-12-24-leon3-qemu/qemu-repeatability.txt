@@ -1,0 +1,25 @@
+R-FOS LEON3/QEMU development boot repeatability
+scope: QEMU leon3_generic emulator only; physical nominal-1 ms GPTimer0 counts are uncalibrated
+canonical serial SHA-256: 9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82 (final_timer_irqs=16)
+canonical normalized SHA-256: 014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8
+repeat runs: 10
+normalization: replace timer_irqs=N->M, timer_irqs=N and final_timer_irqs=N with <N> placeholders
+functional_transcripts_identical (canonical + repeats): true
+unique normalized transcripts (canonical + repeats): 1
+unique raw transcripts (canonical + repeats): 2
+note: raw differences are confined to physical GPTimer0 counts; functional lines are identical.
+
+run  exit  runner_s  bytes  phase1_irqs  phase2_before  phase2_after  final_irqs  raw_sha256                                                       normalized_sha256
+CAN     0         -   1192            4              4             8          16  9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82  014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8
+  1     0     0.046   1192            4              4             8          16  9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82  014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8
+  2     0     0.047   1192            4              4             8          16  9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82  014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8
+  3     0     0.046   1192            4              4             8          16  9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82  014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8
+  4     0     0.047   1192            4              4             8          16  9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82  014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8
+  5     0     0.047   1192            4              4             8          17  6066d38ae7e6a5d6e85ef78c6db70d8f69ea9cda4f51317806028bf03287f1bb  014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8
+  6     0     0.046   1192            4              4             8          16  9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82  014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8
+  7     0     0.046   1192            4              4             8          16  9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82  014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8
+  8     0     0.046   1192            4              4             8          16  9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82  014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8
+  9     0     0.046   1192            4              4             8          16  9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82  014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8
+ 10     0     0.046   1192            4              4             8          16  9b9850ebaf833633d30418752900e9d0b7f0626f904cbe0c00efa57d434d6e82  014bc9918583c58f86697a5f15dd6e2fb170f36c4f21dd4371c97297338097d8
+
+RESULT: PASS: canonical and all repeat runs completed all 12 phases; functional transcript identical after physical-timer-count normalization.

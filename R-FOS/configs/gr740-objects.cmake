@@ -1,0 +1,10 @@
+# Object generation with an externally supplied SPARC compiler and reviewed CPU flags.
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_SYSTEM_PROCESSOR sparc)
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+if(NOT DEFINED ENV{RF_SPARC_CC} OR NOT DEFINED ENV{RF_SPARC_FLAGS})
+ message(FATAL_ERROR "Supply RF_SPARC_CC and reviewed RF_SPARC_FLAGS for the approved SPARC compiler")
+endif()
+set(CMAKE_C_COMPILER "$ENV{RF_SPARC_CC}")
+set(CMAKE_C_FLAGS_INIT "$ENV{RF_SPARC_FLAGS} -ffreestanding")
+set(RF_OBJECT_ONLY ON CACHE BOOL "" FORCE)

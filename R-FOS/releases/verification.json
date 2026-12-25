@@ -1,0 +1,363 @@
+{
+  "start_utc": "2026-12-24T18:10:14.146429+00:00",
+  "scope": "POSIX host single-active-task simulation; no target execution",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.9.6"
+  },
+  "tools": {
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "cmake": "cmake version 4.5.2",
+    "ninja": "1.13.2",
+    "ctest": "ctest version 4.5.2"
+  },
+  "not_executed": [
+    "SPARC/LEON4 GR740 target C compile, BSP link, boot, simulator and hardware execution (draft assembly syntax check is recorded separately; no SPARC C compiler, emulator or board in this run)",
+    "Target timing, interrupt latency, WCET and watchdog measurements",
+    "Persistent storage/power-loss tests and hardware fault-injection campaigns",
+    "Windows host fiber build/tests (not available on this host)",
+    "Independent verification, standards assessment and flight qualification"
+  ],
+  "normalized_sha256": {
+    "CMakeLists.txt": "f224d3fb16ec71106a265243e475a9fea4e19a053f4bf71b681c4e4f8a8c28f2",
+    "configs/core.cmake": "9fe0a604d054a808ae17a44b7d9e24aa8f2cd736fe03c01ef6a6d618debd7083",
+    "configs/gr740-objects.cmake": "2bcb34760b0e61c641da223a79a3730a6d59fdd5bb589496d21ef204e02400ed",
+    "configs/samrh71-objects.cmake": "690899ea681d5829b646a32b44d789e72263828cc4d9afce17cc6643e0931b7b",
+    "fdir/monitor.c": "0c95c1e850bf2d6137adbb81273f06c58467afd4ab556ea5efc6b8540b834294",
+    "hal/README.md": "0923d0d5c3852f9d55d74e5ecbd62f016485015b91f034d23bbfb20f054baaa3",
+    "hal/host.c": "8ed183c577ef447171038d5835f2e6535ab00ab678a2e552b5a2a6de85727569",
+    "include/rf_hal.h": "e2c8a9fb9a5f0ea9687204e7e984dfd2aff3c268da557898a78a887eca53d751",
+    "include/rf_ipc.h": "bd9ba7109203fc53ad9174cadaed9c891d4153a98800a3ec1a9ea334057fa2d4",
+    "include/rf_pool.h": "7ad0d0432e9f5e7c092ac35aef798512b3e3f9a71706b651678a9ae1d0fcf205",
+    "include/rfos.h": "5169ab879e472df156e5442372b7227e272631ff138068eaffc3d0b8d75c9ddb",
+    "kernel/core.c": "8e83cdf8be80ab78b3e62b42d8007ff2db80ba317f3b72d8161f584fb767caff",
+    "kernel/private.h": "e4caec4a7b423d026c60e7ab93b427319ba8eeccf1a6f4a56e68ec321fa91697",
+    "kernel/queue.c": "0e0829df2a96e06d46ed51165af288bd6b42c2c8cfe4a04e2832ae3d16548415",
+    "kernel/signal.c": "3fab75562380b328c1699f3206111f5c6903c0a23d9cc89b978949fbc502c571",
+    "kernel/sync.c": "678ac65ceed0530c468cf0629f95cc9f083717d4425a1ecae54b61f9bc14f2dd",
+    "kernel/time.c": "748d7a54cf35aa79e70751e11abbbf893f60a27205c5b8c386f228de77910b99",
+    "memory/README.md": "1aba7d35d4640e68f84f5911591ffaedd2e6363d610927e6c59ba23fb630d1de",
+    "memory/pool.c": "ed2cd05846c74e5b7ddb207b3b605653538adb932f4d1f048f9bdc84ccd870ab",
+    "ports/host/posix.c": "84c8fbdfa6dffd56c5e407086481011e0d26d4f3cff1b178b75c2caa8ae7b3c4",
+    "ports/host/windows.c": "bb58629367559486453feb965ebfaab0f926ee7d7c82833f1398d73f23a6d1f1",
+    "requirements/Trace.csv": "a624fae7c085f5ab62fc26663dab65206b349b26dfad31244e3c37ebf9d2a185",
+    "simulation/campaign.c": "bd570b44ea3faf3af6cf7561fb29877d20e713188274b734577176bf7cbe574f",
+    "tests/check.h": "b9b2acf871ee0b22482b8bbf216fea74d914587d5de8aa7552525ab26788fb66",
+    "tests/fault_injection/faults.c": "be103a50fadfcdc5cc261fc9804d433cd9fbdded6e4f013a093b3f819fa190cb",
+    "tests/hil/README.md": "67cd6a5a22325dd7326540d61e2837fc0b21c8fe0988e5363902959be38be1a7",
+    "tests/hil/check_trace.py": "39e15e7f791bbe5becb437a8700c92aca376e0ae2773202b2e3e94cbe18bf30c",
+    "tests/hil/test_screen.py": "d77a9be999575364f702f7b4d1a1e6f3c21eb4a631eca1145e2f289c748e0b28",
+    "tests/integration/boundaries.c": "c0a48dd5737c7c626db5885f43e71f746564c6641e93d3dc7e0616c36e8b1449",
+    "tests/integration/dispatch.c": "5369951065dc2808af60fbb9b93a453de088c1d059edb30d3342f0e7ff5e77ef",
+    "tests/integration/fairness.c": "6f081bbedbf31e5e69884c663fe1cb08968bc172e3045a8d70771fc3710a22a5",
+    "tests/integration/inheritance.c": "68e078b3178d8cd27e052b7c8333aea00a89300af5ececd6f05b68b6bdc752a8",
+    "tests/integration/interrupts.c": "b1f5693d47be461bb86d1826be9b4cd715093c1a8fb2199569b02bf066064497",
+    "tests/stress/stress.c": "71946c4fac8684934710b8f5b42d55f1eb3fa8b70117c4322deb8b3745a898c3",
+    "tests/suites.cmake": "fe6f33174a9485ca0d79d1f0cea9924c0f2298574e4f913b565a0718cb311f54",
+    "tests/unit/channels.c": "5e01ad929fdad27745c43afbded6e356a012c4d5526d134ff31593c0d1d16f22",
+    "tests/unit/lifecycle.c": "0933bfebf3d8ac7a81b1ee5db08fdfe55f247a5ab458098b2992dbdaf565cdd4",
+    "tests/unit/pool.c": "70a1bedca79789e5c70ccdc5fcaf9c5ab3b6871aa19793dca4a341ee4412271b",
+    "tests/unit/signals.c": "e42d2a7e849390c626057ab5e9346564cd4870c43b85d762256c66416431ff68",
+    "tests/unit/storage.c": "0b042472e60071b7ade36980762258e8925163dbeac17ff8faf8a98c4f2cd6dd",
+    "tests/unit/synchronization.c": "bec04f26ad75dc51f95dad5f3a94a977df8262cc9cc98c90a96a3edccb0b084a",
+    "tests/unit/timers.c": "a9a4a0d9f5e6d3e88607f0fcf10ca3ecc74a1f3e3bd773264fd001b34ef28dab",
+    "tools/analyze.py": "26140662699045fa356618596047357ff98150cf2a77ecea4623c19a1cb50381",
+    "tools/verify.py": "7fb8aca138d3d902216b050149c23a77e0ff3a4a9ac6628f596ceecbbb2f185d"
+  },
+  "runs": {
+    "Debug": {
+      "build_type": "Debug",
+      "extra_flags": [],
+      "passed": [
+        "boundaries",
+        "campaign",
+        "channels",
+        "dispatch",
+        "fairness",
+        "faults",
+        "inheritance",
+        "interrupts",
+        "lifecycle",
+        "loss",
+        "pool",
+        "signals",
+        "storage",
+        "stress",
+        "synchronization",
+        "timers"
+      ],
+      "test_count": 16,
+      "output": {
+        "faults": "PASS R-FOS/tests/fault_injection/faults.c",
+        "boundaries": "PASS R-FOS/tests/integration/boundaries.c",
+        "dispatch": "PASS R-FOS/tests/integration/dispatch.c",
+        "fairness": "PASS R-FOS/tests/integration/fairness.c",
+        "inheritance": "PASS R-FOS/tests/integration/inheritance.c",
+        "interrupts": "PASS R-FOS/tests/integration/interrupts.c",
+        "stress": "32 tasks x 4096 turns, 16 active timers, 32768 FIFO transfers, 64 blocks, 128 reset cycles\nPASS R-FOS/tests/stress/stress.c",
+        "channels": "PASS R-FOS/tests/unit/channels.c",
+        "lifecycle": "PASS R-FOS/tests/unit/lifecycle.c",
+        "pool": "PASS R-FOS/tests/unit/pool.c",
+        "signals": "PASS R-FOS/tests/unit/signals.c",
+        "storage": "PASS R-FOS/tests/unit/storage.c",
+        "synchronization": "PASS R-FOS/tests/unit/synchronization.c",
+        "timers": "PASS R-FOS/tests/unit/timers.c",
+        "campaign": "R-FOS | POSIX HOST SIMULATION | synthetic queue full\n4096 completions, 4096 logical ticks, CLOCK_MONOTONIC nanoseconds\nIRQ service to waiting task  p50 7000  p99 18000  observed_max 91000 ns\nHousekeeping body  p50 0  p99 1000  observed_max 5000 ns\nIRQ service through return  p50 16000  p99 33000  observed_max 98000 ns\nZero indicates unresolved duration. No hardware latency or WCET bound.",
+        "loss": "R-FOS | POSIX HOST SIMULATION | synthetic queue full\nWithheld IRQ after 8 completions. Heartbeat expired at tick 10. Dispatch inhibited."
+      }
+    },
+    "Release": {
+      "build_type": "Release",
+      "extra_flags": [],
+      "passed": [
+        "boundaries",
+        "campaign",
+        "channels",
+        "dispatch",
+        "fairness",
+        "faults",
+        "inheritance",
+        "interrupts",
+        "lifecycle",
+        "loss",
+        "pool",
+        "signals",
+        "storage",
+        "stress",
+        "synchronization",
+        "timers"
+      ],
+      "test_count": 16,
+      "output": {
+        "faults": "PASS R-FOS/tests/fault_injection/faults.c",
+        "boundaries": "PASS R-FOS/tests/integration/boundaries.c",
+        "dispatch": "PASS R-FOS/tests/integration/dispatch.c",
+        "fairness": "PASS R-FOS/tests/integration/fairness.c",
+        "inheritance": "PASS R-FOS/tests/integration/inheritance.c",
+        "interrupts": "PASS R-FOS/tests/integration/interrupts.c",
+        "stress": "32 tasks x 4096 turns, 16 active timers, 32768 FIFO transfers, 64 blocks, 128 reset cycles\nPASS R-FOS/tests/stress/stress.c",
+        "channels": "PASS R-FOS/tests/unit/channels.c",
+        "lifecycle": "PASS R-FOS/tests/unit/lifecycle.c",
+        "pool": "PASS R-FOS/tests/unit/pool.c",
+        "signals": "PASS R-FOS/tests/unit/signals.c",
+        "storage": "PASS R-FOS/tests/unit/storage.c",
+        "synchronization": "PASS R-FOS/tests/unit/synchronization.c",
+        "timers": "PASS R-FOS/tests/unit/timers.c",
+        "campaign": "R-FOS | POSIX HOST SIMULATION | synthetic queue full\n4096 completions, 4096 logical ticks, CLOCK_MONOTONIC nanoseconds\nIRQ service to waiting task  p50 6000  p99 10000  observed_max 48000 ns\nHousekeeping body  p50 0  p99 1000  observed_max 2000 ns\nIRQ service through return  p50 11000  p99 19000  observed_max 53000 ns\nZero indicates unresolved duration. No hardware latency or WCET bound.",
+        "loss": "R-FOS | POSIX HOST SIMULATION | synthetic queue full\nWithheld IRQ after 8 completions. Heartbeat expired at tick 10. Dispatch inhibited."
+      }
+    },
+    "Sanitized": {
+      "build_type": "Debug",
+      "extra_flags": [
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer"
+      ],
+      "passed": [
+        "boundaries",
+        "campaign",
+        "channels",
+        "dispatch",
+        "fairness",
+        "faults",
+        "inheritance",
+        "interrupts",
+        "lifecycle",
+        "loss",
+        "pool",
+        "signals",
+        "storage",
+        "stress",
+        "synchronization",
+        "timers"
+      ],
+      "test_count": 16,
+      "output": {
+        "faults": "PASS R-FOS/tests/fault_injection/faults.c",
+        "boundaries": "PASS R-FOS/tests/integration/boundaries.c",
+        "dispatch": "PASS R-FOS/tests/integration/dispatch.c",
+        "fairness": "PASS R-FOS/tests/integration/fairness.c",
+        "inheritance": "PASS R-FOS/tests/integration/inheritance.c",
+        "interrupts": "PASS R-FOS/tests/integration/interrupts.c",
+        "stress": "32 tasks x 4096 turns, 16 active timers, 32768 FIFO transfers, 64 blocks, 128 reset cycles\nPASS R-FOS/tests/stress/stress.c",
+        "channels": "PASS R-FOS/tests/unit/channels.c",
+        "lifecycle": "PASS R-FOS/tests/unit/lifecycle.c",
+        "pool": "PASS R-FOS/tests/unit/pool.c",
+        "signals": "PASS R-FOS/tests/unit/signals.c",
+        "storage": "PASS R-FOS/tests/unit/storage.c",
+        "synchronization": "PASS R-FOS/tests/unit/synchronization.c",
+        "timers": "PASS R-FOS/tests/unit/timers.c",
+        "campaign": "R-FOS | POSIX HOST SIMULATION | synthetic queue full\n4096 completions, 4096 logical ticks, CLOCK_MONOTONIC nanoseconds\nIRQ service to waiting task  p50 5000  p99 10000  observed_max 30000 ns\nHousekeeping body  p50 0  p99 1000  observed_max 3000 ns\nIRQ service through return  p50 11000  p99 19000  observed_max 56000 ns\nZero indicates unresolved duration. No hardware latency or WCET bound.",
+        "loss": "R-FOS | POSIX HOST SIMULATION | synthetic queue full\nWithheld IRQ after 8 completions. Heartbeat expired at tick 10. Dispatch inhibited."
+      }
+    }
+  },
+  "test_links": {
+    "boundaries": [
+      "K07",
+      "K08",
+      "I03"
+    ],
+    "campaign": [
+      "J01"
+    ],
+    "channels": [
+      "I01"
+    ],
+    "dispatch": [
+      "K04",
+      "K05",
+      "K06"
+    ],
+    "fairness": [
+      "I07"
+    ],
+    "faults": [
+      "K09",
+      "F01"
+    ],
+    "inheritance": [
+      "I03"
+    ],
+    "interrupts": [
+      "J01"
+    ],
+    "lifecycle": [
+      "K01",
+      "K02",
+      "K03"
+    ],
+    "loss": [
+      "K09",
+      "F01"
+    ],
+    "pool": [
+      "M01",
+      "M02"
+    ],
+    "signals": [
+      "I04"
+    ],
+    "storage": [
+      "H01"
+    ],
+    "stress": [
+      "K02",
+      "K04",
+      "M01",
+      "I01",
+      "V02"
+    ],
+    "synchronization": [
+      "I02"
+    ],
+    "timers": [
+      "K07",
+      "K08"
+    ]
+  },
+  "host_requirements": [
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "K08",
+    "K09",
+    "M01",
+    "M02",
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I07",
+    "J01",
+    "H01",
+    "F01",
+    "V02"
+  ],
+  "open_requirements": [
+    "K10",
+    "K11",
+    "K12",
+    "K13",
+    "M03",
+    "M04",
+    "I05",
+    "I06",
+    "J02",
+    "J03",
+    "H02",
+    "H03",
+    "H04",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "B01",
+    "B02",
+    "B03",
+    "S01",
+    "S02",
+    "R01",
+    "R02",
+    "V01",
+    "V03",
+    "V04",
+    "V05"
+  ],
+  "synthetic_hil_parser": [
+    "test_exact_margin (__main__.Screen) ... ok",
+    "test_rejections (__main__.Screen) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 2 tests in 0.000s",
+    "",
+    "OK"
+  ],
+  "static_analysis": [
+    "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "No diagnostics kernel/core.c",
+    "No diagnostics kernel/time.c",
+    "No diagnostics fdir/monitor.c",
+    "No diagnostics kernel/signal.c",
+    "No diagnostics kernel/sync.c",
+    "No diagnostics kernel/queue.c",
+    "No diagnostics memory/pool.c",
+    "No diagnostics hal/host.c",
+    "No diagnostics ports/host/posix.c",
+    "No diagnostics tests/fault_injection/faults.c",
+    "No diagnostics tests/integration/boundaries.c",
+    "No diagnostics tests/integration/dispatch.c",
+    "No diagnostics tests/integration/fairness.c",
+    "No diagnostics tests/integration/inheritance.c",
+    "No diagnostics tests/integration/interrupts.c",
+    "No diagnostics tests/stress/stress.c",
+    "No diagnostics tests/unit/channels.c",
+    "No diagnostics tests/unit/lifecycle.c",
+    "No diagnostics tests/unit/pool.c",
+    "No diagnostics tests/unit/signals.c",
+    "No diagnostics tests/unit/storage.c",
+    "No diagnostics tests/unit/synchronization.c",
+    "No diagnostics tests/unit/timers.c",
+    "No diagnostics simulation/campaign.c",
+    "24 translation units, host configuration"
+  ],
+  "end_utc": "2026-12-24T18:10:28.901438+00:00",
+  "host_requirement_count": 20,
+  "open_requirement_count": 38
+}

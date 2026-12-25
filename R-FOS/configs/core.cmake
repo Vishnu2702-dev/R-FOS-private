@@ -1,0 +1,9 @@
+set(RF_CORE
+ kernel/core.c
+ kernel/time.c
+ fdir/monitor.c
+ kernel/signal.c
+ kernel/sync.c
+ kernel/queue.c
+ memory/pool.c
+)

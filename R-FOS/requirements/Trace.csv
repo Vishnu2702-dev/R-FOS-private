@@ -1,0 +1,59 @@
+ID,Brief,Owner,Shall,State,Verification
+K01,2A,kernel,Reject execution before init and nested scheduler entry and support shutdown and reuse,HOST,lifecycle
+K02,2A,kernel,Reclaim deleted slots and reject stale handles across resets and slot reuse,HOST,lifecycle stress
+K03,2A,kernel,Allow suspended ready tasks to resume and priority changes to reorder dispatch,HOST,lifecycle
+K04,2B,kernel,Select lowest numeric priority and rotate peers at simulated ticks or yields,HOST,dispatch stress
+K05,2A,ports/host,Save local task context and preempt at injected tick or higher priority wake,HOST,dispatch
+K06,2B,kernel,Charge ticks to running or idle and retain per-task runtime and observed maximum slice,HOST,dispatch
+K07,2B,kernel,Reject tick overflow and coalesce late periodic releases preserving original phase,HOST,timers boundaries
+K08,2B,kernel,Support one-shot and periodic notification timers and cancellation,HOST,timers boundaries
+K09,2F,fdir,Latch one missed absolute deadline and heartbeat expiry per arming,HOST,faults loss
+K10,2A,ports/gr740,Preempt on physical interrupt and restore integer floating register windows and interrupt state,OPEN,HIL trap nesting and worst phase
+K11,2A,ports/gr740,Use statically assigned guarded task and exception stacks and idle context,OPEN,HIL guard and high water
+K12,2B,hal,Provide independent monotonic fine counter and hardware tick with calibrated drift,OPEN,HIL counter calibration
+K13,2B,kernel,Meet assigned response budgets under DMA and multicore interference,OPEN,ANALYSIS WCET plus HIL
+M01,2C,memory,Provide bounded aligned blocks with high water stale token rejection and exhaustion signal,HOST,pool stress
+M02,2C,memory,Detect head and tail guard corruption and writes between requested length and block capacity on validation and quarantine affected allocation,HOST,pool
+M03,2C,memory,Enforce memory partitions executable permissions and DMA containment,OPEN,HIL illegal access and DMA
+M04,2C,drivers,Report corrected and uncorrectable errors and isolate faulty regions,OPEN,HIL ECC injections
+I01,2D,kernel,Copy bounded FIFO messages preserve head on short receive and support one-slot mailbox,HOST,channels stress
+I02,2D,kernel,Support binary and counting semaphores with finite task waits,HOST,synchronization
+I03,2D,kernel,Enforce mutex owner and priority inheritance with timeout and handoff,HOST,inheritance boundaries
+I04,2D,kernel,Match any or all notification bits with consumption and bounded timeout,HOST,signals
+I05,2D,kernel,Support shared event groups and blocking queue waits with cancellation,OPEN,TEST waiter ordering and timeout
+I06,2D,hal,Exchange versioned interprocessor messages with sequence checks and finite backpressure,OPEN,HIL peer loss
+I07,2D,kernel,Serve same-effective-priority mutex and semaphore waiters in arrival order rather than task slot order,HOST,fairness
+J01,2E,hal,Register simulated IRQs and deliver highest priority pending notification without nesting,HOST,interrupts campaign
+J02,2E,ports/gr740,Mask and restore interrupt level and defer ISR work via bounded queue,OPEN,HIL nested and spurious IRQ
+J03,2E,ports/gr740,Record exception context and isolate or reset on invalid restore,OPEN,HIL trap campaign
+H01,6,hal,Reject storage ranges beyond simulated capacity including arithmetic wrap,HOST,storage
+H02,6,drivers,Provide reviewed UART SPI I2C CAN and GPIO where fitted and reject unsupported capabilities,OPEN,HIL physical loopback and error paths
+H03,6,drivers,Integrate ADC PWM RTC SpaceWire Ethernet and CAN FD only where fitted,OPEN,HIL equipment ICD
+H04,6,ports/gr740,Freeze board ABI reset clock interrupt and linker inputs from controlled documents,OPEN,REVIEW manufacturer and board
+F01,2F,fdir,Inhibit dispatch after fatal monitor fault and preserve bounded chronological fault records,HOST,faults loss
+F02,2F,fdir,Supervise critical heartbeats and independent watchdog without unconditional kicks,OPEN,HIL stuck CPU and watchdog expiry
+F03,2F,fdir,Retain reset cause log overflow and link timeouts across reset,OPEN,HIL reset and power cycle
+F04,3A,flight/supervisor,Sequence startup health gates nominal low-power safe emergency and recovery with output inhibits,OPEN,HIL transition matrix
+F05,3B,flight/adcs,Validate time and status for star tracker IMU sun magnetometer and GNSS inputs,OPEN,HIL stale sensor
+F06,3B,flight/adcs,Forward bounded requests to dedicated controller for wheels and magnetorquers,OPEN,HIL controller loss
+F07,3C,flight/eps,Monitor battery charge voltage and current and shed loads while independent protection remains active,OPEN,HIL brownout
+F08,3D,flight/thermal,Validate sensor ages and limit heater requests under certified safe policy,OPEN,HIL hot cold open circuit
+F09,3E,flight/communications,Prioritize command and housekeeping above payload and supervise link timeout,OPEN,HIL saturated downlink
+F10,3E,flight/communications,Encode versioned telemetry and validate addressed commands against canonical byte vectors,OPEN,TEST cross-language vectors
+F11,3F,flight/payload,Gate PAN multispectral and NIR initialization exposure capture health and metadata on readiness,OPEN,HIL abort per imaging mode
+P01,4,pdhu,Isolate image bytes from flight loop using descriptor-only control and separate buffer ownership,OPEN,ANALYSIS path review and saturation
+P02,4,pdhu,Acquire via reviewed FPGA and DMA interfaces and verify length metadata sequence and CRC,OPEN,HIL upset and truncated transfer
+P03,4,pdhu,Provide optional compression with integrity and persistent storage with recovery after power loss,OPEN,HIL interrupted commit
+P04,4,pdhu,Prioritize products and schedule retries within allocated downlink windows,OPEN,TEST backlog and link loss
+B01,5,bootloader,Initialize clocks RAM ECC and vectors before transferring to validated kernel,OPEN,HIL cold and warm boot
+B02,5,bootloader,Authenticate primary and recovery images and bound retries with recorded failure and version,OPEN,HIL invalid image and reset storm
+B03,5,bootloader,Stage signed updates and persist anti-rollback state atomically after acceptance,OPEN,HIL power loss at every commit
+S01,9,security,Authenticate commands bind roles and reject modified stale duplicate or out-of-window inputs,OPEN,TEST denied actions and reset replay
+S02,9,security,Provision isolated key handles with rotation revocation and non-secret audit records,OPEN,REVIEW key custody and negative test
+R01,7,flight/supervisor,Permit only one fenced OBC to issue commands and inhibit both on ambiguous grant,OPEN,HIL split brain
+R02,7,flight/supervisor,Check peer configuration and checkpoint freshness before controlled recovery boot,OPEN,HIL mismatch and stale epoch
+V01,8,docs,Tailor standards through independent requirements and assurance review,OPEN,REVIEW applicability and deviations
+V02,10,tests,Run capacity and repeated reset campaigns with observable failure exit,HOST,stress
+V03,10,tests/hil,Measure switch interrupt scheduling and execution latency with traceable clock uncertainty,OPEN,HIL flight load
+V04,10,tests/hil,Close long-duration fault coverage and target timing margins with independent witnesses,OPEN,HIL duration and coverage
+V05,11-15,releases,Control build source tests reports SBOM traceability and hashes per release,OPEN,REVIEW independent rebuild and approval

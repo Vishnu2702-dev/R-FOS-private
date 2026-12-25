@@ -1,0 +1,32 @@
+
+R-FOS LEON3/QEMU development boot image
+scope: QEMU leon3_generic emulator only; NOT GR740 hardware; NOT flight
+port: cooperative flat-register SPARC V8 context switch (development)
+[1] trap/timer/ICC
+  timer_irqs=4 swi=1 unexpected=0 icc=preserved PASS
+[2] physical timer -> kernel sleep
+  observed_ticks=4 kernel_now=0x00000000_00000004 timer_irqs=4->8 PASS
+[3] dispatch/yield/sleep/round-robin
+  order=1,2,3,4,6,7,6,7,6,7 switches=12 PASS
+[4] notifications/timeouts
+  notification+timeout PASS
+[5] semaphores/timeout
+  semaphore+timeout PASS
+[6] mutex/priority-inheritance/FDIR owner-exit
+  inheritance+owner-exit fault PASS
+[7] waiter ordering RF-002
+  acquisition order=1,2 PASS
+[8] timers/overrun/64-bit boundary
+  missed=1 now=0xffffffff_ffffffff PASS
+[9] FDIR heartbeat/deadline/injection
+  heartbeat+deadline+injection lost=48 PASS
+[10] memory pool guards/quarantine
+  head+tail+overrun quarantine=3 PASS
+[11] queue/storage/logical-IRQ HAL
+  queue+storage PASS
+  logical IRQ priority/service PASS
+[12] pool/queue/32-task stress
+  pool_peak=64 queue_transfers=1024 tasks=32 turns=64 PASS
+
+BOOT SELFTEST PASS (LEON3/QEMU development scope only)
+final_timer_irqs=16 swi=1 unexpected=0

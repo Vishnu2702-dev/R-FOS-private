@@ -1,0 +1,11 @@
+Provenance capture 2026-12-24T17:58:10Z
+--- archive SHA-256
+88af6690ae8c5e5861a96dc65355bc16e8fabf4b447572323963f52ddeecec93  REVE-OS Claude.zip
+e6c4c56e906a830ca7c89e95af40489e8be7bfb0cd207438cee760c343311e10  Reve Chat GPT.zip
+--- REVE-OS upstream HEAD
+a03892cd5472a4a8520aa15a73ea5404a94c5f7c Docs: final engineering report (A-O)
+--- REVE-OS tracked counts
+tracked build-* files: 826
+source files outside .git/build-*: 179
+--- R-FOS baseline archive extracted files (incl .DS_Store)
+84

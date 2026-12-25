@@ -1,0 +1,73 @@
+== tool versions ==
+sparc-elf-gcc (GCC) 14.2.0
+GNU ld (GNU Binutils) 2.43
+QEMU emulator version 11.2.0
+
+== primary build ==
+== R-FOS LEON3/QEMU development build ==
+root: R-FOS
+out:  R-FOS/build/leon3
+sparc-elf-gcc (GCC) 14.2.0
+GNU ld (GNU Binutils) 2.43
+CC kernel/core.c -> build/leon3/core.o
+CC kernel/time.c -> build/leon3/time.o
+CC fdir/monitor.c -> build/leon3/monitor.o
+CC kernel/signal.c -> build/leon3/signal.o
+CC kernel/sync.c -> build/leon3/sync.o
+CC kernel/queue.c -> build/leon3/queue.o
+CC memory/pool.c -> build/leon3/pool.o
+CC hal/host.c -> build/leon3/host.o
+CC ports/leon3/runtime.c -> build/leon3/runtime.o
+CC ports/leon3/console.c -> build/leon3/console.o
+CC ports/leon3/port.c -> build/leon3/port.o
+CC ports/leon3/bsp.c -> build/leon3/bsp.o
+CC ports/leon3/selftest.c -> build/leon3/selftest.o
+AS ports/leon3/startup.S -> build/leon3/startup.o
+AS ports/leon3/traps.S -> build/leon3/traps.o
+AS ports/leon3/context.S -> build/leon3/context.o
+AS ports/leon3/trap_tests.S -> build/leon3/trap_tests.o
+LD -> build/leon3/rfos-leon3.elf
+OBJCOPY -> build/leon3/rfos-leon3.bin
+== image size ==
+   text	   data	    bss	    dec	    hex	filename
+  44361	     12	 313776	 358149	  57705	R-FOS/build/leon3/rfos-leon3.elf
+ELF: R-FOS/build/leon3/rfos-leon3.elf
+BIN: R-FOS/build/leon3/rfos-leon3.bin
+
+== reproducibility rebuild into second directory ==
+== R-FOS LEON3/QEMU development build ==
+root: R-FOS
+out:  R-FOS/build/leon3-repro
+sparc-elf-gcc (GCC) 14.2.0
+GNU ld (GNU Binutils) 2.43
+CC kernel/core.c -> build/leon3-repro/core.o
+CC kernel/time.c -> build/leon3-repro/time.o
+CC fdir/monitor.c -> build/leon3-repro/monitor.o
+CC kernel/signal.c -> build/leon3-repro/signal.o
+CC kernel/sync.c -> build/leon3-repro/sync.o
+CC kernel/queue.c -> build/leon3-repro/queue.o
+CC memory/pool.c -> build/leon3-repro/pool.o
+CC hal/host.c -> build/leon3-repro/host.o
+CC ports/leon3/runtime.c -> build/leon3-repro/runtime.o
+CC ports/leon3/console.c -> build/leon3-repro/console.o
+CC ports/leon3/port.c -> build/leon3-repro/port.o
+CC ports/leon3/bsp.c -> build/leon3-repro/bsp.o
+CC ports/leon3/selftest.c -> build/leon3-repro/selftest.o
+AS ports/leon3/startup.S -> build/leon3-repro/startup.o
+AS ports/leon3/traps.S -> build/leon3-repro/traps.o
+AS ports/leon3/context.S -> build/leon3-repro/context.o
+AS ports/leon3/trap_tests.S -> build/leon3-repro/trap_tests.o
+LD -> build/leon3-repro/rfos-leon3.elf
+OBJCOPY -> build/leon3-repro/rfos-leon3.bin
+== image size ==
+   text	   data	    bss	    dec	    hex	filename
+  44361	     12	 313776	 358149	  57705	R-FOS/build/leon3-repro/rfos-leon3.elf
+ELF: R-FOS/build/leon3-repro/rfos-leon3.elf
+BIN: R-FOS/build/leon3-repro/rfos-leon3.bin
+
+== build comparison ==
+ELF SHA-256 primary: 777de56a5d06ae676715fcec0cfc1627fbfdee5165a1d1a6420c6fe73eae2df3
+ELF SHA-256 rebuild: 777de56a5d06ae676715fcec0cfc1627fbfdee5165a1d1a6420c6fe73eae2df3
+BIN SHA-256 primary: e5c6d2f70a4ccec0ffbc8f653c8f652126792b33e353efbcadd2b43c8e1aae9b
+BIN SHA-256 rebuild: e5c6d2f70a4ccec0ffbc8f653c8f652126792b33e353efbcadd2b43c8e1aae9b
+RESULT: byte-identical ELF and BIN across clean builds in separate directories.

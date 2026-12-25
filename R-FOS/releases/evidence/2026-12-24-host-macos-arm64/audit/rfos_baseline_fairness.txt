@@ -1,0 +1,3 @@
+Command: work/audit-build/R-FOS-chatgpt/build-posix/fairness_baseline
+tests/integration/fairness.c(44) failed acquired_count == 1 && acquired[0] == 1
+exit_code=1

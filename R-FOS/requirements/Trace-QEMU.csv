@@ -1,0 +1,17 @@
+ID,Brief,Owner,Shall,State,Verification
+QEMU-01,R1,ports/leon3,Build a freestanding SPARC V8 ELF and raw binary reproducibly from the controlled R-FOS core with strict warnings-as-errors,QEMU-DEV,releases/evidence/2026-12-24-leon3-qemu/build.txt; two clean builds byte-identical
+QEMU-02,R1,ports/leon3,Load and enter the ELF at 0x40000000 in QEMU leon3_generic and print the emulator-only scope banner,QEMU-DEV,releases/evidence/2026-12-24-leon3-qemu/boot-serial.txt; target_verification.json boot
+QEMU-03,R1,ports/leon3,Handle emulated GPTimer0 IRQ6 trap TA0 syscall and preserve ICC across trap return without unexpected traps,QEMU-DEV,target_verification.json phase1_trap_timer_icc
+QEMU-04,R2,ports/leon3,Observe emulated GPTimer0 interrupts cooperatively advance one logical kernel tick per observed event and wake a sleeping task,QEMU-DEV,target_verification.json phase2_physical_timer_sleep
+QEMU-05,R2,ports/leon3,Demonstrate priority dispatch yield sleep tick accounting context resume and round-robin on static flat-register stacks,QEMU-DEV,target_verification.json phase3_dispatch
+QEMU-06,R2,ports/leon3,Demonstrate notification wait and timeout semantics on the target-compiled kernel,QEMU-DEV,target_verification.json phase4_notifications
+QEMU-07,R2,ports/leon3,Demonstrate semaphore wait and timeout semantics on the target-compiled kernel,QEMU-DEV,target_verification.json phase5_semaphores
+QEMU-08,R2,ports/leon3,Demonstrate mutex priority inheritance timeout and FDIR owner-exit fault handling,QEMU-DEV,target_verification.json phase6_inheritance_fdir
+QEMU-09,R2,ports/leon3,Demonstrate RF-002 equal-effective-priority waiter arrival ordering,QEMU-DEV,target_verification.json phase7_fairness
+QEMU-10,R2,ports/leon3,Demonstrate timers periodic overrun cancellation and UINT64_MAX tick boundary rejection without claiming the RF-004 saturation gap closed,QEMU-DEV,target_verification.json phase8_timers_boundary
+QEMU-11,R2,ports/leon3,Demonstrate FDIR heartbeat deadline injection and fault record loss accounting,QEMU-DEV,target_verification.json phase9_fdir
+QEMU-12,R2,ports/leon3,Demonstrate pool leading/trailing/requested-length guards and quarantine,QEMU-DEV,target_verification.json phase10_pool
+QEMU-13,R2,ports/leon3,Demonstrate queue and simulated storage bounds plus logical-IRQ HAL priority and service on target-compiled kernel,QEMU-DEV,target_verification.json phase11_queue_storage and phase11_logical_irq
+QEMU-14,R2,ports/leon3,Demonstrate 32-task static-stack pool/queue stress for 64 turns,QEMU-DEV,target_verification.json phase12_stress
+QEMU-15,R2,ports/leon3,Repeat QEMU boots with identical functional transcript after masking uncalibrated GPTimer interrupt counts,QEMU-DEV,releases/evidence/2026-12-24-leon3-qemu/qemu-repeatability.txt; 10 repeat runs plus canonical
+QEMU-16,R2,ports/leon3,Record emulator-only scope and keep all normative GR740/LEON4 requirements OPEN,QEMU-DEV,target_verification.json scope and not_verified; requirements/Trace.csv unchanged 20 HOST/38 OPEN

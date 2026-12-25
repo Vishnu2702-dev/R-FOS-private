@@ -1,0 +1,23 @@
+Command: ctest --test-dir work/audit-build/REVE-OS/build --output-on-failure
+Test project /Users/vishnuchaithanyaav/Documents/REVE/work/audit-build/REVE-OS/build
+    Start 1: kernel.unit
+1/8 Test #1: kernel.unit .........................   Passed    0.01 sec
+    Start 2: hal.interface
+2/8 Test #2: hal.interface .......................   Passed    0.01 sec
+    Start 3: protocol.unit
+3/8 Test #3: protocol.unit .......................   Passed    0.01 sec
+    Start 4: flight.unit
+4/8 Test #4: flight.unit .........................   Passed    0.01 sec
+    Start 5: flight.app_smoke
+5/8 Test #5: flight.app_smoke ....................   Passed    0.01 sec
+    Start 6: ground.cpp_decoder_crosscheck
+6/8 Test #6: ground.cpp_decoder_crosscheck .......   Passed    0.03 sec
+    Start 7: integration.flight_to_cpp_decoder
+7/8 Test #7: integration.flight_to_cpp_decoder ...   Passed    0.02 sec
+    Start 8: example.kernel_pingpong
+8/8 Test #8: example.kernel_pingpong .............   Passed    0.01 sec
+
+100% tests passed out of 8
+
+Total Test time (real) =   0.09 sec
+exit_code=0

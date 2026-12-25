@@ -1,0 +1,7 @@
+REVE-OS audit reproduction (source baseline a03892c, build with audit-only shims)
+A tick overflow: status=0 tick_after=0 (expected wrap to 0)
+B finite timeout: delay(5) at tick UINT64_MAX-2 -> wait_deadline=REVE_WAIT_FOREVER (0xffffffffffffffff)
+  nested reve_kernel_tick() inside callback returned 0
+C timer reentrancy: status=0 tick_after=2 periodic_callback_hits=2
+D reset alias: old_id=0x101 new_id=0x101 same=yes old_handle_get=0 name=new
+E heap accounting: reve_mem_free() subtracts header->size with no validation (source review)
